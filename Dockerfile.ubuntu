@@ -119,8 +119,8 @@ RUN --network=none \
         || { echo "$bin is not dynamically linked" >&2; exit 1; }; \
       grep -Fq ' .dep-v0 ' "/tmp/$bin-elf" || { echo "$bin has no cargo-auditable data" >&2; exit 1; }; \
     done
-# Upstream's tests draw 1,730 SVG files with the fonts in the tag and compare
-# each with a reference PNG; upstream runs them on x86_64 with glibc only.
+# Upstream's tests draw more than 1,700 SVG files with the fonts in the tag
+# and compare each with a reference PNG; upstream runs them on x86_64 with glibc only.
 # cargo test builds the binaries again without cargo-auditable, so it runs
 # after they were installed.
 RUN --network=none cargo test --frozen --release -p resvg -j "${JOBS:-$(nproc)}" -- --quiet
