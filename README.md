@@ -69,7 +69,7 @@ docker run --rm --user "$(id -u):$(id -g)" -v "$PWD:/work" \
 
 ## What is in the image
 
-- `resvg` and `usvg` in `/usr/local/bin`, built from the release tag with upstream's release profile and resvg's default features: SVGZ, text, system fonts, and PNG, JPEG, GIF and WebP images. They are linked against the distro's C library and libgcc_s: glibc on Ubuntu, musl on Alpine. The build also runs upstream's tests, which draw 1,730 SVG files and compare each with a reference PNG, on each platform the image is built for.
+- `resvg` and `usvg` in `/usr/local/bin`, built from the release tag with upstream's release profile and resvg's default features: SVGZ, text, system fonts, and PNG, JPEG, GIF and WebP images. They are linked against the distro's C library and libgcc_s: glibc on Ubuntu, musl on Alpine. The build also runs upstream's tests, which draw 1,730 SVG files and compare each with a reference PNG, on each platform the image is built for. On Alpine one of them is skipped, because musl's rounding changes a single pixel.
 - The DejaVu fonts and fontconfig from the distro: `fonts-dejavu-core` and `fontconfig` on Ubuntu, and `font-dejavu`, which depends on `fontconfig`, on Alpine. resvg reads fontconfig's configuration files itself and does not load the fontconfig library.
 
 Copying `resvg` or `usvg` from `/usr/local/bin` into another image with `COPY --from` works only on a base with the same C library, at the same or a newer version, and libgcc_s. resvg then draws text only with the fonts that image has.
